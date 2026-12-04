@@ -34,9 +34,10 @@
 //! # Example
 //!
 //! ```
+//! # use core::fmt::Debug;
 //! use dyn_eq::DynEq;
 //!
-//! trait MyTrait: DynEq {}
+//! trait MyTrait: DynEq + Debug {}
 //! dyn_eq::eq_trait_object!(MyTrait);
 //!
 //! impl MyTrait for u8 {}
@@ -49,14 +50,14 @@
 //! let d: &dyn MyTrait = &10u16;
 //!
 //! // Same type, same value
-//! assert!(a == a_bis);
+//! assert_eq!(a, a_bis);
 //! // Same type, different value
-//! assert!(a != b);
+//! assert_ne!(a, b);
 //! // Different type, different value
-//! assert!(a != d);
+//! assert_ne!(a, d);
 //! // Different type, same value
 //! // Even if the value is the same, the fact that it's a diffrent type means it's not equal
-//! assert!(a != c);
+//! assert_ne!(a, c);
 //!
 //! // Now data structures containing Box<dyn MyTrait> can derive Eq (only when `alloc`
 //! // feature is enabled).

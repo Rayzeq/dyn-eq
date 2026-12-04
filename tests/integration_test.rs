@@ -8,8 +8,8 @@ use core::fmt::Debug;
 trait MyTrait: dyn_eq::DynEq + Debug {}
 dyn_eq::eq_trait_object!(MyTrait);
 
-// This works
 #[cfg(feature = "alloc")]
+#[expect(dead_code, reason = "we're just checking that this struct can exist")]
 #[derive(PartialEq, Eq)]
 struct Container {
 	field: Box<dyn MyTrait>,
