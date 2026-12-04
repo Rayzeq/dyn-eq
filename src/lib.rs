@@ -96,7 +96,7 @@ impl<T: Eq + 'static> DynEq for T {
 	}
 
 	fn dyn_eq(&self, other: &dyn Any) -> bool {
-		other.downcast_ref().map_or(false, |other| self == other)
+		other.downcast_ref() == Some(self)
 	}
 }
 

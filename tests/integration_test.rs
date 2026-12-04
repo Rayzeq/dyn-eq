@@ -36,7 +36,7 @@ mod with_box {
 		let a1: Box<dyn MyTrait> = Box::new(A { value: 5 });
 		let a2: Box<dyn MyTrait> = Box::new(A { value: 5 });
 
-		assert!(a1 == a2);
+		assert_eq!(a1, a2);
 	}
 
 	#[test]
@@ -44,7 +44,7 @@ mod with_box {
 		let a1: Box<dyn MyTrait> = Box::new(A { value: 5 });
 		let a2: Box<dyn MyTrait> = Box::new(A { value: 6 });
 
-		assert!(a1 != a2);
+		assert_ne!(a1, a2);
 	}
 
 	#[test]
@@ -52,7 +52,7 @@ mod with_box {
 		let b1: Box<dyn MyTrait> = Box::new(B { value: 5 });
 		let b2: Box<dyn MyTrait> = Box::new(B { value: 5 });
 
-		assert!(b1 == b2);
+		assert_eq!(b1, b2);
 	}
 
 	#[test]
@@ -60,7 +60,7 @@ mod with_box {
 		let b1: Box<dyn MyTrait> = Box::new(B { value: 5 });
 		let b2: Box<dyn MyTrait> = Box::new(B { value: 6 });
 
-		assert!(b1 != b2);
+		assert_ne!(b1, b2);
 	}
 
 	#[test]
@@ -68,7 +68,7 @@ mod with_box {
 		let a: Box<dyn MyTrait> = Box::new(A { value: 5 });
 		let b: Box<dyn MyTrait> = Box::new(B { value: 5 });
 
-		assert!(a != b);
+		assert_ne!(a, b);
 	}
 
 	#[test]
@@ -76,7 +76,7 @@ mod with_box {
 		let a: Box<dyn MyTrait> = Box::new(A { value: 5 });
 		let b: Box<dyn MyTrait> = Box::new(B { value: 6 });
 
-		assert!(a != b);
+		assert_ne!(a, b);
 	}
 
 	#[test]
@@ -85,7 +85,7 @@ mod with_box {
 		let b: Box<dyn MyTrait> = Box::new(B { value: 6 });
 
 		assert!(!(a == b));
-		println!("{:?}", b);
+		println!("{b:?}");
 	}
 }
 
@@ -97,7 +97,7 @@ mod with_ref {
 		let a1: &dyn MyTrait = &A { value: 5 };
 		let a2: &dyn MyTrait = &A { value: 5 };
 
-		assert!(a1 == a2);
+		assert_eq!(a1, a2);
 	}
 
 	#[test]
@@ -105,7 +105,7 @@ mod with_ref {
 		let a1: &dyn MyTrait = &A { value: 5 };
 		let a2: &dyn MyTrait = &A { value: 6 };
 
-		assert!(a1 != a2);
+		assert_ne!(a1, a2);
 	}
 
 	#[test]
@@ -113,7 +113,7 @@ mod with_ref {
 		let b1: &dyn MyTrait = &B { value: 5 };
 		let b2: &dyn MyTrait = &B { value: 5 };
 
-		assert!(b1 == b2);
+		assert_eq!(b1, b2);
 	}
 
 	#[test]
@@ -121,7 +121,7 @@ mod with_ref {
 		let b1: &dyn MyTrait = &B { value: 5 };
 		let b2: &dyn MyTrait = &B { value: 6 };
 
-		assert!(b1 != b2);
+		assert_ne!(b1, b2);
 	}
 
 	#[test]
@@ -129,7 +129,7 @@ mod with_ref {
 		let a: &dyn MyTrait = &A { value: 5 };
 		let b: &dyn MyTrait = &B { value: 5 };
 
-		assert!(a != b);
+		assert_ne!(a, b);
 	}
 
 	#[test]
@@ -137,6 +137,6 @@ mod with_ref {
 		let a: &dyn MyTrait = &A { value: 5 };
 		let b: &dyn MyTrait = &B { value: 6 };
 
-		assert!(a != b);
+		assert_ne!(a, b);
 	}
 }
